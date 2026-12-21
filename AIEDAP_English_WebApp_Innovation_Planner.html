@@ -81,6 +81,14 @@ input,textarea,select{width:100%;border:1px solid #cec7b7;border-radius:11px;bac
 .btn:disabled{opacity:.55;cursor:progress}
 .linkBtn{all:unset;cursor:pointer;color:var(--blue);font-weight:800;text-decoration:underline}.linkBtn:focus-visible{outline:2px solid var(--blue)}
 .revisionItem .sugLine{display:block}
+.pitchCard{background:linear-gradient(135deg,#fffdfa 0%,#fff3f8 100%)}
+.pitchPreview{list-style:none;margin:12px 0 6px;padding:0;display:grid;gap:8px}
+.pitchPreview li{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:start;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff}
+.pitchPreview li.pitchEmpty{display:block;color:var(--muted);font-size:.86rem}
+.pitchClock{font-weight:800;font-size:.8rem;background:var(--navy);color:#fff;border-radius:999px;padding:6px 8px;text-align:center;white-space:nowrap}
+.pitchHead{font-size:.9rem;line-height:1.5}.pitchHead b{color:var(--green)}
+.pitchSay{margin-top:4px;color:var(--muted);font-size:.86rem;line-height:1.6}
+@media (max-width:560px){.pitchPreview li{grid-template-columns:1fr}.pitchClock{justify-self:start}}
 @media (prefers-reduced-motion:reduce){.flashField,.glossItem.flash{animation:none}}
 </style>
 </head>
@@ -203,11 +211,12 @@ input,textarea,select{width:100%;border:1px solid #cec7b7;border-radius:11px;bac
 <section class="panel" id="review">
 <div class="card pad"><div class="eyebrow">07 · SELF REVIEW</div><h2 class="sectionTitle">기획서 자기점검 루브릭</h2><div class="tableWrap"><table class="rubricTable"><thead><tr><th>기준</th><th>점검 질문</th><th>0–2</th></tr></thead><tbody><tr><td>Problem fit</td><td>실제 수업 문제와 기능이 직접 연결되는가?</td><td><select class="scoreSel rubricScore"><option>0</option><option>1</option><option>2</option></select></td></tr><tr><td>Learner agency</td><td>AI가 학생 사고를 대신하지 않고 검증·수정을 촉진하는가?</td><td><select class="scoreSel rubricScore"><option>0</option><option>1</option><option>2</option></select></td></tr><tr><td>Evidence design</td><td>결과를 뒷받침할 텍스트·데이터·수정 기록이 있는가?</td><td><select class="scoreSel rubricScore"><option>0</option><option>1</option><option>2</option></select></td></tr><tr><td>MVP feasibility</td><td>첫 버전이 작고 실제로 실행·배포 가능한가?</td><td><select class="scoreSel rubricScore"><option>0</option><option>1</option><option>2</option></select></td></tr></tbody></table></div><div id="rubricFeedback" class="callout sectionSpace">0–2점부터 선택해 보세요.</div></div>
 <div class="card pad sectionSpace"><div class="sectionHead"><div><div class="eyebrow">REVISION COACH</div><h3 class="sectionTitle">자동 수정 제안</h3><p class="hint">현재 1~7번 작성 내용과 역분석 결과를 바탕으로 실제 기능 근거 → 문제 → 수정안 → 우선순위를 다시 진단합니다. 제안은 자동 적용되지 않으며, 교사가 판단해 필요한 항목만 반영합니다.</p></div><button class="btn pink" id="generateSuggestionsReview">수정 제안 갱신</button></div><ol class="suggestionList" id="reviewSuggestionList"><li>상단의 웹앱 역분석 또는 ‘수정 제안 갱신’을 실행하세요.</li></ol></div>
-<div class="grid2 sectionSpace"><div class="card pad"><div class="eyebrow">PITCH</div><h3 class="sectionTitle">30초 기획 피치</h3><textarea id="pitchText" placeholder="우리 웹앱은 ___한 학생/교사를 위해 ___ 문제를 해결한다. 사용자는 ___를 입력하고 ___ 결과를 얻으며, 핵심 차별점은 ___이다."></textarea><button class="btn green" id="autoPitch" style="margin-top:8px">피치 자동 초안</button></div><div class="card pad"><div class="eyebrow">CRITICAL CHECK</div><h3 class="sectionTitle">반대 질문</h3><div id="criticalQuestions" class="hint" style="margin-top:8px;line-height:1.8">① 이 기능이 정말 웹앱이어야 하는가?<br>② 엑셀/구글폼으로도 해결되는 문제는 아닌가?<br>③ AI가 없어도 되는 기능을 억지로 AI화하지 않았는가?<br>④ 학생이 결과를 믿기 전에 검증할 장치가 있는가?<br>⑤ 수업 시간 안에 실제로 쓸 수 있는가?<br>⑥ 각 AI 개입 직후 학생이 영어로 판단·수정·설명하는가?</div></div></div>
+<div class="grid2 sectionSpace"><div class="card pad"><div class="eyebrow">PITCH</div><h3 class="sectionTitle">30초 기획 피치</h3><textarea id="pitchText" placeholder="우리 웹앱은 ___한 학생/교사를 위해 ___ 문제를 해결한다. 사용자는 ___를 입력하고 ___ 결과를 얻으며, 핵심 차별점은 ___이다."></textarea><button class="btn green" id="autoPitch" style="margin-top:8px">피치 자동 초안</button><div class="termHint" style="margin-top:8px">마지막 단계 <button type="button" class="linkBtn" id="goPitchPpt">8. Export</button>에서 이 피치를 슬라이드 5장(대본 포함) PPT로 자동으로 만들 수 있어요.</div></div><div class="card pad"><div class="eyebrow">CRITICAL CHECK</div><h3 class="sectionTitle">반대 질문</h3><div id="criticalQuestions" class="hint" style="margin-top:8px;line-height:1.8">① 이 기능이 정말 웹앱이어야 하는가?<br>② 엑셀/구글폼으로도 해결되는 문제는 아닌가?<br>③ AI가 없어도 되는 기능을 억지로 AI화하지 않았는가?<br>④ 학생이 결과를 믿기 전에 검증할 장치가 있는가?<br>⑤ 수업 시간 안에 실제로 쓸 수 있는가?<br>⑥ 각 AI 개입 직후 학생이 영어로 판단·수정·설명하는가?</div></div></div>
 </section>
 
 <section class="panel" id="export">
-<div class="grid2"><div class="card pad"><div class="eyebrow">08 · FINAL REPORT / EXPORT</div><h2 class="sectionTitle">최종 보고서 자동생성</h2><p class="hint">1~7번의 작성 내용, 웹앱 역분석 결과, AI 개입 설계, 루브릭, 수정 제안을 하나의 최종 보고서로 자동 통합합니다.</p><div class="termHint" style="margin:0 0 8px"><b>MD</b>는 메모장·노션에서 열리는 글 파일, <b>JSON</b>은 이 플래너로 다시 불러와 이어 쓰는 백업 파일입니다. 다른 컴퓨터에서 이어 쓰려면 ‘JSON 저장’ → 그 컴퓨터에서 ‘JSON 불러오기’.</div><div class="row" style="margin-bottom:8px"><button class="btn primary" id="refreshPreview">보고서 미리보기 갱신</button><button class="btn green" id="downloadMd">MD 저장</button><button class="btn ghost" id="downloadJson">JSON 저장</button><button class="btn ghost" id="loadJsonBtn">JSON 불러오기</button><input id="loadJsonFile" type="file" accept=".json,application/json" hidden></div><div class="exportTools"><button class="btn primary" id="autoFinalReportPdf">✨ 최종 보고서 자동생성 + PDF 저장</button><button class="btn ghost" id="downloadReportPdf">현재 보고서 PDF 저장</button><button class="btn green" id="downloadSlidePdf">슬라이드 PDF 저장</button><button class="btn ghost" id="downloadSlideHtml">슬라이드 HTML 저장</button></div><div class="exportStatus" id="exportStatus" role="status" aria-live="polite"></div><div class="exportNote">‘최종 보고서 자동생성 + PDF 저장’을 누르면 1~7번의 실제 작성값을 다시 수집하고, 수정 제안·피치를 보완한 뒤 A4 가로형 한 장 보고서로 렌더링합니다. 저장 전 내용 존재 여부를 검사하므로 빈 PDF가 생성되지 않습니다. 직접 저장이 제한된 브라우저에서는 내용이 포함된 인쇄 화면이 열립니다.</div><div class="preview" id="mdPreview"></div></div><div class="card pad"><div class="eyebrow">HANDOFF PROMPT</div><h3 class="sectionTitle">AI에게 웹앱 제작을 맡길 때</h3><p class="hint">기획 내용을 기반으로 실제 HTML 제작을 요청할 수 있는 전달용 프롬프트입니다.</p><textarea id="handoffPrompt" style="min-height:330px"></textarea><div class="row" style="margin-top:8px"><button class="btn ghost" id="makeHandoff">제작 요청 프롬프트 생성</button><button class="btn green" id="shareHandoff">↗ 공유</button></div><div class="socialSharePanel" id="socialSharePanel"><div class="socialShareGrid"><button class="socialBtn" id="shareKakao">💬 카카오톡<small>모바일 시스템 공유창에서 카카오톡 선택</small></button><button class="socialBtn" id="shareInstagram">◎ 인스타그램<small>프롬프트 복사 후 Instagram 열기</small></button><button class="socialBtn" id="shareThreads">＠ Threads<small>Threads 작성 화면으로 전달</small></button><button class="socialBtn" id="shareNaver">N 네이버 블로그<small>네이버 공유 화면으로 전달</small></button></div></div><div class="status" id="shareStatus">공유할 서비스를 선택하세요. 일부 서비스는 브라우저 정책상 텍스트를 클립보드에 복사한 뒤 해당 앱/사이트를 엽니다.</div><div class="note" style="margin-top:10px">권장: 첫 제작에서는 <b>단일 HTML + 외부 라이브러리 최소화 + 샘플 데이터 내장 + 모든 버튼 작동 + MD export</b>를 요구하세요. 완성 후 이 Planner에 URL/HTML을 다시 넣으면 보고서·수정제안·슬라이드 PDF까지 생성됩니다.</div></div></div>
+<div class="grid2"><div class="card pad"><div class="eyebrow">08 · FINAL REPORT / EXPORT</div><h2 class="sectionTitle">최종 보고서 자동생성</h2><p class="hint">1~7번의 작성 내용, 웹앱 역분석 결과, AI 개입 설계, 루브릭, 수정 제안을 하나의 최종 보고서로 자동 통합합니다.</p><div class="termHint" style="margin:0 0 8px"><b>MD</b>는 메모장·노션에서 열리는 글 파일, <b>JSON</b>은 이 플래너로 다시 불러와 이어 쓰는 백업 파일입니다. 다른 컴퓨터에서 이어 쓰려면 ‘JSON 저장’ → 그 컴퓨터에서 ‘JSON 불러오기’.</div><div class="row" style="margin-bottom:8px"><button class="btn primary" id="refreshPreview">보고서 미리보기 갱신</button><button class="btn green" id="downloadMd">MD 저장</button><button class="btn ghost" id="downloadJson">JSON 저장</button><button class="btn ghost" id="loadJsonBtn">JSON 불러오기</button><input id="loadJsonFile" type="file" accept=".json,application/json" hidden></div><div class="exportTools"><button class="btn primary" id="autoFinalReportPdf">✨ 최종 보고서 자동생성 + PDF 저장</button><button class="btn ghost" id="downloadReportPdf">현재 보고서 PDF 저장</button><button class="btn green" id="downloadSlidePdf">슬라이드 PDF 저장</button><button class="btn ghost" id="downloadSlideHtml">슬라이드 HTML 저장</button><button class="btn pink" type="button" id="makePitchPptTop">🎤 30초 피치 PPT</button></div><div class="exportStatus" id="exportStatus" role="status" aria-live="polite"></div><div class="exportNote">‘최종 보고서 자동생성 + PDF 저장’을 누르면 1~7번의 실제 작성값을 다시 수집하고, 수정 제안·피치를 보완한 뒤 A4 가로형 한 장 보고서로 렌더링합니다. 저장 전 내용 존재 여부를 검사하므로 빈 PDF가 생성되지 않습니다. 직접 저장이 제한된 브라우저에서는 내용이 포함된 인쇄 화면이 열립니다.</div><div class="preview" id="mdPreview"></div></div><div class="card pad"><div class="eyebrow">HANDOFF PROMPT</div><h3 class="sectionTitle">AI에게 웹앱 제작을 맡길 때</h3><p class="hint">기획 내용을 기반으로 실제 HTML 제작을 요청할 수 있는 전달용 프롬프트입니다.</p><textarea id="handoffPrompt" style="min-height:330px"></textarea><div class="row" style="margin-top:8px"><button class="btn ghost" id="makeHandoff">제작 요청 프롬프트 생성</button><button class="btn green" id="shareHandoff">↗ 공유</button></div><div class="socialSharePanel" id="socialSharePanel"><div class="socialShareGrid"><button class="socialBtn" id="shareKakao">💬 카카오톡<small>모바일 시스템 공유창에서 카카오톡 선택</small></button><button class="socialBtn" id="shareInstagram">◎ 인스타그램<small>프롬프트 복사 후 Instagram 열기</small></button><button class="socialBtn" id="shareThreads">＠ Threads<small>Threads 작성 화면으로 전달</small></button><button class="socialBtn" id="shareNaver">N 네이버 블로그<small>네이버 공유 화면으로 전달</small></button></div></div><div class="status" id="shareStatus">공유할 서비스를 선택하세요. 일부 서비스는 브라우저 정책상 텍스트를 클립보드에 복사한 뒤 해당 앱/사이트를 엽니다.</div><div class="note" style="margin-top:10px">권장: 첫 제작에서는 <b>단일 HTML + 외부 라이브러리 최소화 + 샘플 데이터 내장 + 모든 버튼 작동 + MD export</b>를 요구하세요. 완성 후 이 Planner에 URL/HTML을 다시 넣으면 보고서·수정제안·슬라이드 PDF까지 생성됩니다.</div></div></div>
+<div class="card pad sectionSpace pitchCard" id="pitchCard"><div class="sectionHead"><div><div class="eyebrow">LAST STEP · 30-SEC PITCH PPT</div><h3 class="sectionTitle">30초 기획 피치 PPT 자동 만들기</h3><p class="hint">1~7번에 쓴 내용으로 발표 슬라이드 5장과, 슬라이드마다 읽을 대본(발표자 노트)을 자동으로 만들어 PowerPoint 파일(.pptx)로 저장합니다. PowerPoint·Keynote·구글 슬라이드에서 열고 고칠 수 있어요.</p></div><button class="btn pink" type="button" id="makePitchPpt">🎤 30초 피치 PPT 자동 만들기</button></div><ol class="pitchPreview" id="pitchPreview"></ol><div class="termHint" id="pitchTime"></div></div>
 </section>
 </div>
 <footer>My Teaching WebApp Planner · Training prototype · Plan first, build small, verify with learners.</footer>
@@ -313,7 +322,7 @@ $('#buildOutline').addEventListener('click',outline);
 $('#samplePlan').addEventListener('click',()=>{$('#oneLine').value='학생이 영어 지문에서 핵심 주장과 근거를 확인하고 AI 응답을 수정하도록 돕는 Evidence Reading Lab';$('#problemText').value='학생이 생성형 AI의 요약이나 해석을 빠르게 수용하지만, 본문과 대조하여 근거를 확인하는 과정은 약하다.';$('#behaviorText').value='AI 응답의 각 주장에 대해 본문 근거를 표시하고, 근거가 부족하면 직접 수정한다.';$('#evidenceText').value='근거 문장 선택, 수정 전/후 문장, 최종 자기언어화 답안.';$('#userText').value='고등학교 영어 학습자';$('#contextText').value='수능 독해 또는 영미문학 수업의 15~20분 탐구 활동';$('#inputText').value='영어 지문 + 학생 질문 또는 AI 답변';$('#outputText').value='근거 매칭표, RETRY 경고, 수정문, Markdown 탐구기록';$('#missionText').value='지문 입력 → AI 주장 확인 → 근거 문장 매칭 → 근거 부족 항목 수정 → 자기언어화';$('#coreFeatures').value='1. 문장별 근거 검색\n2. PASS/RETRY 검증\n3. 수정 전후 비교 + MD 저장';$('#niceFeatures').value='점수, 모둠 미션, 랜덤 오답, 그래프 실행 애니메이션';$('#agencyText').value='정답을 자동 확정하지 않고 학생이 근거를 선택한 뒤 수정하도록 한다.';$('#teacherText').value='샘플 지문 preset, 결과 CSV, 모둠별 비교 화면';$('#saveText').value='학생 탐구기록 MD + 교사용 CSV';$('#aiRole').value='본문 근거와 학생 답안을 비교하여 검증 질문과 수정 힌트를 주는 코치';$('#aiGuard').value='최종 정답과 최종 해석을 학생 대신 제출하지 않는다.';$('#dataText').value='수능/교과서 지문, 학생 Prompt Log, AI 응답';$('#analysisText').value='문장 분할, 키워드/근거 매칭, LLM 평가, 규칙 기반 PASS/RETRY';$('#claimEvidence').value='텍스트 근거 + 학생 수정 기록';$('#promptFlow').value='INPUT → QUESTION → RETRIEVE → GRADE → RETRY → ANSWER → VERIFY → REFLECT';$('#screen1').value='지문 입력, 샘플 선택, 분석 버튼';$('#screen2').value='노드 흐름, 근거 문장, PASS/RETRY, 수정 힌트';$('#screen3').value='최종 자기언어화, 루브릭, MD 저장';$('#visualTone').value='Academic zine + clean graph dashboard';$('#mvpText').value='지문과 답변을 넣으면 근거 매칭과 PASS/RETRY를 보여주고 수정 결과를 MD로 저장한다.';$('#notNow').value='로그인, 학급 DB, 자동 성적 반영';$('#successText').value='연수생이 10분 내 자신의 지문으로 실행하고 MD 결과를 저장할 수 있다.';$('#apiText').value='1차는 샘플 휴리스틱, 선택적으로 사용자 Gemini API 키 입력';$('#nextText').value='LangGraph 시각화, 모둠 경쟁, 교사용 분석 대시보드';$$('.aiOpt').forEach(x=>x.checked=['질문 생성','근거 검색/RAG','피드백','오류 탐지'].includes(x.value));$$('.vizOpt').forEach(x=>x.checked=['Network','Table','Progress/Rubric'].includes(x.value));renderAiMap(aiMapDefaults);$$('.interventionCheck').forEach(x=>x.checked=true);$('#interventionSummary').value='AI는 근거 탐색과 피드백을 제공하지만, 근거 선택·수정·최종 표현은 학생이 영어로 수행한다.';interventionScore();outline();updateProgress()});
 $('#cotPreset').addEventListener('click',()=>{$('#promptFlow').value='INPUT → STRUCTURE CHECK → MEANING CHECK → EVIDENCE CHECK → DRAFT → VERIFY';updateProgress()});$('#totPreset').addEventListener('click',()=>{$('#promptFlow').value='INPUT → GENERATE A/B/C CANDIDATES → COMPARE CRITERIA → SELECT → VERIFY → REVISE';updateProgress()});$('#ragPreset').addEventListener('click',()=>{$('#promptFlow').value='INPUT → QUESTION → RETRIEVE → GRADE EVIDENCE → (RETRY if weak) → ANSWER → CITATION VERIFY';updateProgress()});
 function rubric(){const scores=$$('.rubricScore').map(x=>+x.value),t=scores.reduce((a,b)=>a+b,0);$('#scoreTotal').textContent=t+'/8';let msg=t<=2?'기획 초안 단계입니다. 문제 정의와 MVP를 먼저 줄이세요.':t<=4?'핵심 기능은 보이지만 학습자 행동과 근거 설계를 더 구체화하세요.':t<=6?'실행 가능한 기획입니다. 수업 시간·데이터·검증 장치를 실제로 테스트해 보세요.':'MVP 제작으로 넘어갈 수 있는 수준입니다. 기능을 더 늘리기보다 작은 버전을 먼저 완성하세요.';$('#rubricFeedback').innerHTML=`<b>${t}/8</b> · ${msg}`;return t}$$('.rubricScore').forEach(x=>x.addEventListener('change',rubric));
-$('#autoPitch').addEventListener('click',()=>{$('#pitchText').value=`우리 웹앱은 ${val('userText')||'학습자'}를 위해 “${val('oneLine')||'수업 문제'}”를 해결한다. 사용자는 ${val('inputText')||'학습 자료'}를 입력하고 ${val('outputText')||'분석·피드백 결과'}를 얻는다. 핵심 차별점은 ${val('agencyText')||'학생의 검증과 수정 과정을 남긴다는 점'}이다.`;updateProgress()});
+$('#autoPitch').addEventListener('click',()=>{const next=pitchScriptText(),cur=val('pitchText');if(cur&&cur!==next.trim()&&!confirm('지금 쓴 피치를 자동 초안으로 바꿀까요?'))return;$('#pitchText').value=next;$('#pitchText').classList.remove('draftFilled');updateProgress()});
 function md(){const ai=listChecked('.aiOpt').join(', ')||'-',viz=listChecked('.vizOpt').join(', ')||'-',score=rubric();return `# AIEDAP English WebApp Innovation Plan\n\n## 0. 완성 웹앱\n- 웹앱 이름: ${val('appTitle')||val('oneLine')||'-'}\n- 실행 링크: ${val('appUrl') ? `[웹앱 바로 열기](${val('appUrl')})` : '-'}\n- URL: ${val('appUrl')||'-'}\n\n## 0-1. 자동 수정 제안\n${val('reverseSuggestions')||'-'}\n\n## 1. 교육 목표 / 문제 정의\n${val('oneLine')||'-'}\n\n### 현재 문제\n${val('problemText')||'-'}\n\n### 바꾸고 싶은 학생 행동\n${val('behaviorText')||'-'}\n\n### 관찰 가능한 증거\n${val('evidenceText')||'-'}\n\n## 2. 사용자와 사용 장면\n- 사용자: ${val('userText')||'-'}\n- 사용 장면: ${val('contextText')||'-'}\n- Input: ${val('inputText')||'-'}\n- Output: ${val('outputText')||'-'}\n\n## 3. 학습 경험\n### 핵심 미션\n${val('missionText')||'-'}\n\n### 필수 기능\n${val('coreFeatures')||'-'}\n\n### 선택 기능\n${val('niceFeatures')||'-'}\n\n### 학습자 주체성 장치\n${val('agencyText')||'-'}\n\n### 교사용 기능\n${val('teacherText')||'-'}\n\n### 저장 결과\n${val('saveText')||'-'}\n\n## 4. AI & Data\n- AI 기능: ${ai}\n- AI 역할: ${val('aiRole')||'-'}\n- AI 금지/제약: ${val('aiGuard')||'-'}\n- 데이터 소스: ${val('dataText')||'-'}\n- 분석 방법: ${val('analysisText')||'-'}\n- 근거 유형: ${val('claimEvidence')||'-'}\n\n### Prompt / Graph Flow\n${val('promptFlow')||'-'}\n\n## 5. UI Flow\n### Screen 1 · Input\n${val('screen1')||'-'}\n\n### Screen 2 · Analyze\n${val('screen2')||'-'}\n\n### Screen 3 · Reflect / Export\n${val('screen3')||'-'}\n\n- 시각화: ${viz}\n- UI 분위기: ${val('visualTone')||'-'}\n\n## 7. MVP\n### MVP 한 문장\n${val('mvpText')||'-'}\n\n### 이번 버전에서 하지 않을 것\n${val('notNow')||'-'}\n\n### 성공 조건\n${val('successText')||'-'}\n\n### 구현/배포\n- 방식: ${$('#buildType').value}\n- API: ${val('apiText')||'-'}\n- 다음 버전: ${val('nextText')||'-'}\n\n## 8. 30초 Pitch\n${val('pitchText')||'-'}\n\n## 9. Self-check Rubric\n${score}/8\n\n## 10. 개발 전 마지막 질문\n1. 이 기능이 정말 웹앱이어야 하는가?\n2. 학생 사고를 AI가 대신하고 있지 않은가?\n3. 중요한 결과를 검증할 텍스트/데이터가 있는가?\n4. 첫 버전을 10~20분 안에 시연할 수 있는가?\n5. 결과를 학생이 MD/CSV 등으로 가져갈 수 있는가?\n`}
 function refresh(){const x=md();$('#mdPreview').textContent=x;return x}$('#refreshPreview').addEventListener('click',refresh);
 function download(name,content,type){const blob=new Blob([content],{type}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}$('#downloadMd').addEventListener('click',()=>download('AIEDAP_English_WebApp_Innovation_Plan.md','\ufeff'+refresh(),'text/markdown;charset=utf-8'));$('#downloadJson').addEventListener('click',()=>{download('AIEDAP_English_WebApp_Innovation_Plan.json',JSON.stringify(collectState(),null,2),'application/json');setExportStatus('✓ JSON 백업 파일을 저장했어요. ‘JSON 불러오기’로 언제든 이어 쓸 수 있습니다.','ok')});
@@ -414,7 +423,7 @@ async function htmlToPdf(html,filename,slide=false){
 $('#downloadReportPdf').addEventListener('click',()=>{refresh();if(!reportHasContent()){alert('보고서 내용이 충분하지 않습니다. 먼저 1~7번을 작성하거나 웹앱 역분석을 실행하세요.');return}htmlToPdf(onePageReportHtml(),'AIEDAP_WebApp_Report_A4_Landscape_OnePage.pdf',false)});
 async function finalizeAndDownloadReport(){
   if(!val('reverseSuggestions')){const sug=localRevisionSuggestions();$('#reverseSuggestions').value=sug;renderSuggestions(sug)}
-  if(!val('pitchText')) $('#pitchText').value=`우리 웹앱은 ${val('userText')||'학습자'}를 위해 “${val('oneLine')||'수업 문제'}”를 해결한다. 사용자는 ${val('inputText')||'학습 자료'}를 입력하고 ${val('outputText')||'분석·피드백 결과'}를 얻는다. 핵심 차별점은 ${val('agencyText')||'학생의 검증과 수정 과정을 남긴다는 점'}이다.`;
+  if(!val('pitchText')) $('#pitchText').value=pitchScriptText();
   const preview=refresh();updateProgress();switchTab('export');
   if(!reportHasContent() || preview.replace(/[-#\s]/g,'').length<80){
     alert('최종 보고서에 넣을 분석 내용이 충분하지 않습니다. 먼저 웹앱 URL/HTML을 분석하거나 1~7번 내용을 작성한 뒤 다시 시도하세요.');
@@ -422,6 +431,7 @@ async function finalizeAndDownloadReport(){
   }
   $('#reverseStatus').textContent='✓ 최종 보고서 내용을 확인했습니다. PDF를 생성합니다.';
   await htmlToPdf(onePageReportHtml(),'AIEDAP_English_WebApp_Final_Report_A4_Landscape_OnePage.pdf',false);
+  if($('#exportStatus').classList.contains('ok')){$('#exportStatus').textContent+=' 마지막으로 아래 ‘🎤 30초 피치 PPT 자동 만들기’도 눌러 보세요.';renderPitchPreview();$('#pitchCard').classList.remove('flashField');void $('#pitchCard').offsetWidth;$('#pitchCard').classList.add('flashField')}
 }
 $('#autoFinalReportPdf').addEventListener('click',finalizeAndDownloadReport);
 $('#downloadSlidePdf').addEventListener('click',()=>htmlToPdf(slidesHtml(),'AIEDAP_WebApp_Slides.pdf',true));
@@ -705,7 +715,7 @@ function saveNow(){
     else{localStorage.removeItem(STORE_KEY);setSaveState('작성 내용은 이 브라우저에 자동 저장됩니다.')}
   }catch(e){setSaveState('이 브라우저에서는 자동 저장을 쓸 수 없어요. 8. Export의 ‘JSON 저장’으로 백업하세요.','bad')}
 }
-function scheduleSave(){if(restoring)return;clearTimeout(saveTimer);saveTimer=setTimeout(saveNow,600)}
+function scheduleSave(){schedulePitchPreview();if(restoring)return;clearTimeout(saveTimer);saveTimer=setTimeout(saveNow,600)}
 function restoreSaved(){
   let s=null;try{const raw=localStorage.getItem(STORE_KEY);if(raw)s=JSON.parse(raw)}catch(e){s=null}
   if(!s||typeof s!=='object'||!stateHasContent(s))return;
@@ -842,6 +852,8 @@ const GLOSSARY=[
  {g:'AI 용어',k:['Argument Mining'],f:'논증 찾기',d:'글에서 주장·근거·이유에 해당하는 부분을 자동으로 찾아내는 분석입니다.'},
  {g:'파일·연결·배포',k:['HTML'],f:'웹페이지 파일',d:'웹페이지를 만드는 기본 파일(.html)입니다. 더블클릭하면 브라우저에서 열립니다.'},
  {g:'파일·연결·배포',t:'Markdown (MD)',k:['Markdown','MD'],f:'마크다운 글 파일',d:'#(제목), -(목록) 같은 간단한 기호로 서식을 적는 글 파일(.md)입니다. 메모장으로도 열리고, 노션·깃허브에 붙이면 서식이 살아납니다.'},
+ {g:'파일·연결·배포',t:'PPT (PowerPoint 파일)',k:['PPTX','PPT'],f:'발표 슬라이드 파일',d:'PowerPoint 발표 파일(.pptx)입니다. PowerPoint·Keynote·구글 슬라이드에서 열고 고칠 수 있습니다. 이 플래너는 8. Export에서 30초 피치 PPT를 자동으로 만들어 줍니다.'},
+ {g:'파일·연결·배포',k:['발표자 노트'],f:'발표자만 보는 메모',d:'슬라이드 아래에 있어 청중에게는 보이지 않고 발표자만 보는 메모 칸입니다. 이 플래너가 만든 피치 PPT에는 슬라이드마다 읽을 대본이 들어 있습니다.'},
  {g:'파일·연결·배포',k:['JSON'],f:'데이터 백업 파일',d:'내용을 ‘이름: 값’ 형태로 저장한 데이터 파일입니다. 이 플래너에서는 작성 내용을 백업했다가 ‘JSON 불러오기’로 이어 쓰는 데 씁니다.'},
  {g:'파일·연결·배포',k:['CSV'],f:'표 파일',d:'쉼표로 칸을 나눈 표 파일입니다. 엑셀·구글 시트에서 열립니다.'},
  {g:'파일·연결·배포',k:['Export'],f:'내보내기',d:'작성한 내용을 파일(MD·JSON·PDF)로 저장하는 것입니다.'},
@@ -937,8 +949,158 @@ window.addEventListener('resize',closeTermPop);
 $('#aiGlossary').addEventListener('click',()=>openGlossary((GLOSSARY.find(e=>e.k.includes('RAG'))||GLOSSARY.find(e=>e.g==='AI 용어')).id));
 $('#vizGlossary').addEventListener('click',()=>openGlossary(GLOSSARY.find(e=>e.g==='데이터·시각화').id));
 
+/* 4) 30초 기획 피치 PPT: 1~7번 내용으로 슬라이드 5장과 슬라이드마다 읽을 대본(발표자 노트)을 자동으로 만듭니다. */
+var PITCH_LIB=['https://cdn.jsdelivr.net/npm/pptxgenjs@4.0.1/dist/pptxgen.bundle.js','sha384-qb0Xhi7LLYpvW1HCK6oMrmDLSY9sy7vwm6ZlV6KjtrlL9yg30+YN4neTwnmX+Kp8'];
+var pitchTimer=null,pitchBusy=false;
+function pClean(t){return String(t||'').replace(/\r/g,'').split('\n').map(x=>x.replace(/^\s*(?:[-*•·▪]|\d+[.)]|[①-⑩])\s*/,'').trim()).filter(Boolean).join(' ').replace(/\s+/g,' ').trim()}
+// 첫 문장만. 화면에 올릴 글(max 지정)은 너무 길면 말줄임표로 줄입니다.
+function pFirst(t){t=pClean(t);const m=t.match(/^.+?[.!?。](?=\s|$)/);return (m?m[0]:t).trim()}
+function pCut(t,max){let s=pFirst(t);const a=Array.from(s);if(a.length>max){const cut=a.slice(0,max).join('');const i=Math.max(cut.lastIndexOf(' '),cut.lastIndexOf(','));s=(i>max*.5?cut.slice(0,i):cut).replace(/[,\s·:;]+$/,'')+'…'}return s}
+function pIsSentence(t){return /(다|요|죠|음|함|됨|임|움|짐|침|김|림|남|봄)[.!?]?$/.test(String(t).trim())}
+// PowerPoint가 못 읽는 글자(제어 문자, 반쪽 이모지)를 뺍니다.
+function pSafe(t){return Array.from(String(t==null?'':t)).filter(ch=>{const c=ch.charCodeAt(0);return !(ch.length===1&&c>=0xD800&&c<=0xDFFF)&&!(c<32&&c!==9&&c!==10&&c!==13)}).join('')}
+// 기호만 있는 칸은 빈 칸으로 봅니다.
+function pv(id){const v=val(id);return pLen(pClean(v))>=2?v:''}
+// 말로 읽을 문장: 명사로 끝나면 ‘입니다’를 붙이고, 이미 문장이면 마침표만 맞춥니다.
+function pSay(t){const raw=pFirst(t);if(/[.!?。][”"’'」』)]+$/.test(raw)||/[A-Za-z0-9%][.!?]$/.test(raw))return raw;t=raw.replace(/[.。\s…]+$/,'');if(!pLen(t))return '';if(/[!?]$/.test(t))return t;return pIsSentence(t)?t+'.':t+'입니다.'}
+// 말할 문장이 길면 쉼표·이음말(-지만, -하여, -하면 …) 뒤의 절만 남깁니다. 긴 원문은 슬라이드 화면에 그대로 보입니다.
+function pLen(x){return (String(x).match(/[가-힣A-Za-z0-9]/g)||[]).length}
+function pShort(t,max){const s=pFirst(t);if(pLen(s)<=max)return s;const re=/(?:,\s*|(?:지만|는데|으며|하며|하고|하여|해서|하면|으면|면서|이며)\s+)/g;const cuts=[];let m;while((m=re.exec(s)))cuts.push(m.index+m[0].length);
+  const tails=cuts.map(i=>s.slice(i).trim()).filter(x=>pLen(x)>=10);const fit=tails.find(x=>pLen(x)<=max);return fit||tails[tails.length-1]||s}
+function pNeed(label){return `[${label} — 직접 적어 주세요]`}
+function pitchName(){
+  const t=pClean(pv('appTitle'));if(t)return t.length>40?pCut(t,40):t;
+  const o=pFirst(pv('oneLine')).replace(/[.。]$/,'');const m=o.match(/([A-Z][A-Za-z0-9+]*(?:[ -][A-Za-z0-9+]+){1,5})$/);
+  if(m&&m[1].length>=6)return m[1];
+  return pCut(o,30)||'나의 수업 웹앱'}
+function pitchSpeakName(n){return String(n).split(/\s+[|·–—-]\s+|\s*\|\s*|:\s+/)[0].trim()||String(n)}
+function pitchHasAi(){const r=pv('aiRole');return listChecked('.aiOpt').length>0||(!!r&&!/확인되지 않/.test(r))}
+function pitchFeatures(){return String(pv('coreFeatures')||'').split(/\n+|\s(?=\d+[.)]\s)/).map(pClean).filter(Boolean).slice(0,3).map(x=>pCut(x,26).replace(/[.。]+$/,''))}
+function pitchReady(){return !!(pv('oneLine')||pv('appTitle'))&&['oneLine','problemText','coreFeatures','userText','aiRole','agencyText','successText','evidenceText','appTitle','inputText'].filter(id=>val(id)).length>=3}
+function pitchSlides(){
+  const name=pitchName(),speak=pitchSpeakName(name),user=pCut(pv('userText'),32),ctx=pCut(pv('contextText'),36);
+  const problem=pCut(pv('problemText'),90),behavior=pCut(pv('behaviorText'),70);
+  const at=pClean(pv('appTitle'));let g0=pFirst(pv('oneLine'));if(at&&g0.startsWith(at))g0=g0.slice(at.length).replace(/^[\s:·|–—-]+/,'')||g0;
+  const goal=pCut(g0,80),inp=pCut(pv('inputText'),36),out=pCut(pv('outputText'),36),feats=pitchFeatures();
+  const ai=pitchHasAi(),aiRole=pCut(pv('aiRole'),80),agency=pCut(pv('agencyText')||pv('missionText'),80),guard=pCut(pv('aiGuard'),70);
+  const proof=pCut(pv('successText')||pv('evidenceText'),80),url=pv('appUrl');
+  const say4=ai
+    ?((()=>{const r=pShort(pv('aiRole'),24).replace(/[.。]$/,'');if(!r||pLen(r)>26||pIsSentence(r)||/[:()]|^AI(?:\s|$)/.test(r))return 'AI는 돕기만 하고, 판단과 수정은 학생이 합니다.';return `AI는 ${/역할$/.test(r)?r+'만':r+' 역할만'} 하고, 판단과 수정은 학생이 합니다.`})())
+    :`핵심은 학생이 직접 한다는 점입니다. ${agency?pSay(pShort(pv('agencyText')||pv('missionText'),30)):'학생이 직접 해 보고 결과를 보며 고칩니다.'}`;
+  const featSay=feats.map(f=>f.replace(/[….。!?\s]+$/,'')).filter(Boolean);
+  return [
+    {time:'0–5초',kicker:'30초 기획 피치',title:name,lines:[user?`대상 · ${user}`:'',ctx?`수업 · ${ctx}`:''].filter(Boolean),
+     say:`안녕하세요. 소개할 웹앱은 ‘${speak}’입니다.${user?` 대상은 ${pSay(pv('userText'))}`:''}`},
+    {time:'5–12초',kicker:'문제 · 왜 필요한가',title:problem||pNeed('수업에서 겪는 문제'),lines:behavior?[`바라는 모습 · ${behavior}`]:[],
+     say:problem?`수업의 문제는 이렇습니다. ${pSay(pShort(pv('problemText'),30))}`:'[수업에서 겪는 문제를 한 문장으로 말해 주세요.]'},
+    {time:'12–20초',kicker:'해결 · 무엇을 하는 웹앱인가',title:goal||pNeed('교육 목표'),chips:feats,flow:[inp?`넣는 것 · ${inp}`:'',out?`받는 결과 · ${out}`:''].filter(Boolean),
+     say:featSay.length>=3?`핵심 기능은 세 가지입니다. ${featSay.join(', ')}.`:featSay.length?`핵심 기능은 ${featSay.join(', ')}입니다.`:goal?`이 웹앱은 ${pSay(pShort(g0,30))}`:'[핵심 기능을 말해 주세요.]'},
+    {time:'20–26초',kicker:'역할 나누기',title:ai?'AI는 돕고, 판단과 수정은 학생이 합니다':'정답 대신, 학생이 직접 해 보고 고칩니다',
+     cols:[{h:ai?'AI가 하는 일':'웹앱이 하는 일',t:ai?(aiRole||pNeed('AI의 역할')):(out||pCut(pv('missionText'),70)||pNeed('웹앱이 보여 주는 결과'))},{h:'학생이 하는 일',t:agency||pNeed('학생이 직접 하는 일')}],
+     lines:ai&&guard?[`AI가 하지 않는 일 · ${guard}`]:[],say:say4},
+    {time:'26–30초',kicker:'효과 확인 · 마무리',title:proof||pNeed('성공 기준'),lines:url?[`웹앱 · ${url}`]:[],
+     say:`${proof?`${pSay(pShort(pv('successText')||pv('evidenceText'),30))} `:''}감사합니다.`}
+  ];
+}
+function pitchScriptText(){return pitchSlides().map(s=>s.say).join(' ')}
+function pitchSeconds(text){const t=String(text||'');const ko=(t.match(/[가-힣]/g)||[]).length,en=(t.match(/[A-Za-z]+/g)||[]).reduce((n,w)=>n+Math.max(1,Math.round(w.length/3)),0),num=(t.match(/\d+/g)||[]).length*2;return Math.max(1,Math.round((ko+en+num)/5.5))}
+function pitchFileName(){const n=pitchSpeakName(pitchName()).replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,'_').replace(/^_+|_+$/g,'');const n40=pSafe(Array.from(n).slice(0,40).join(''));return `${n40||'AIEDAP'}_30초_피치.pptx`}
+function renderPitchPreview(){
+  const box=$('#pitchPreview');if(!box)return;const timeEl=$('#pitchTime');
+  if(!pitchReady()){box.innerHTML='<li class="pitchEmpty">1~7번을 쓰거나 맨 위에서 웹앱을 분석하면, 여기에 슬라이드 5장과 읽을 대본이 자동으로 채워져요.</li>';if(timeEl)timeEl.textContent='';return}
+  const S=pitchSlides();
+  box.innerHTML=S.map((s,i)=>`<li><span class="pitchClock">${s.time}</span><div><div class="pitchHead"><b>${i+1}. ${escapeHtml(s.kicker)}</b> · ${escapeHtml(s.title)}</div><div class="pitchSay">🗣 ${escapeHtml(s.say)}</div></div></li>`).join('');
+  const sec=pitchSeconds(S.map(s=>s.say).join(' '));
+  if(timeEl)timeEl.textContent=`대본을 소리 내어 읽으면 약 ${sec}초예요.`+(sec>36?' 30초에 맞추려면 PPT를 연 뒤 슬라이드 아래 ‘노트’에서 조금 줄여 읽으세요.':' 30초 발표에 알맞아요.')+' 대본과 글자는 PPT를 연 뒤 얼마든지 고칠 수 있어요.';
+}
+function schedulePitchPreview(){clearTimeout(pitchTimer);pitchTimer=setTimeout(renderPitchPreview,400)}
+function pitchTitleSize(t,big){const n=String(t).length;if(big)return n<=16?46:n<=28?40:34;return n<=16?40:n<=28?34:n<=44?30:n<=64?26:23}
+async function buildPitchPptx(S){
+  const P=new window.PptxGenJS();P.layout='LAYOUT_WIDE';
+  const name=pitchName(),sec=pitchSeconds(S.map(s=>s.say).join(' '));
+  P.author='AIEDAP Planner';P.company='';P.subject='30초 기획 피치';P.title=pSafe(`${name} · 30초 기획 피치`);
+  P.theme={headFontFace:'Malgun Gothic',bodyFontFace:'Malgun Gothic'};
+  const F='Malgun Gothic',INK='162033',MUTED='5C6678',GREEN='2F7059',LIME='D8FF52',NAVY='172338',PAPER='FFFDFA',BLUE='456CAF';
+  const txt=(sl,t,o)=>sl.addText(pSafe(t),Object.assign({fontFace:F,color:INK,margin:0,valign:'top'},o));
+  S.forEach((s,i)=>{
+    const sl=P.addSlide();sl.background={color:PAPER};
+    sl.addShape('ellipse',{x:10.2,y:4.2,w:4.8,h:4.8,fill:{color:LIME,transparency:45},line:{color:LIME,transparency:100}});
+    sl.addShape('rect',{x:0,y:0,w:0.16,h:7.5,fill:{color:GREEN},line:{color:GREEN}});
+    txt(sl,s.kicker,{x:0.7,y:0.48,w:9.6,h:0.5,fontSize:16,bold:true,color:GREEN});
+    sl.addShape('roundRect',{x:10.95,y:0.42,w:1.7,h:0.54,rectRadius:0.27,fill:{color:NAVY},line:{color:NAVY}});
+    txt(sl,s.time,{x:10.95,y:0.42,w:1.7,h:0.54,fontSize:15,bold:true,color:'FFFFFF',align:'center',valign:'middle'});
+    if(i===0){
+      txt(sl,s.title,{x:0.7,y:1.75,w:11.6,h:2.3,fontSize:pitchTitleSize(s.title,true),bold:true,valign:'middle',fit:'shrink'});
+      s.lines.forEach((l,j)=>txt(sl,l,{x:0.7,y:4.45+j*0.62,w:11.2,h:0.55,fontSize:20,color:MUTED,fit:'shrink'}));
+    }else if(i===2){
+      txt(sl,s.title,{x:0.7,y:1.2,w:11.9,h:1.95,fontSize:pitchTitleSize(s.title),bold:true,fit:'shrink'});
+      (s.chips.length?s.chips:[pNeed('핵심 기능')]).forEach((c,j)=>{const x=0.7+j*4.05;
+        sl.addShape('roundRect',{x,y:3.45,w:3.85,h:1.55,rectRadius:0.18,fill:{color:'F1F9D9'},line:{color:'C9DF7E',width:1}});
+        sl.addShape('ellipse',{x:x+0.22,y:3.68,w:0.52,h:0.52,fill:{color:GREEN},line:{color:GREEN}});
+        txt(sl,String(j+1),{x:x+0.22,y:3.68,w:0.52,h:0.52,fontSize:16,bold:true,color:'FFFFFF',align:'center',valign:'middle'});
+        txt(sl,c,{x:x+0.9,y:3.62,w:2.8,h:1.25,fontSize:18,bold:true,valign:'middle',fit:'shrink'})});
+      s.flow.forEach((l,j)=>txt(sl,l,{x:0.7,y:5.3+j*0.55,w:10.6,h:0.5,fontSize:16,color:MUTED,valign:'middle',fit:'shrink'}));
+    }else if(i===3){
+      txt(sl,s.title,{x:0.7,y:1.2,w:11.9,h:1.1,fontSize:32,bold:true,fit:'shrink'});
+      s.cols.forEach((c,j)=>{const x=0.7+j*6.05,fill=j?'E8F3EC':'EAF0FA',edge=j?'9CC7AE':'A9BCE0';
+        sl.addShape('roundRect',{x,y:2.6,w:5.85,h:2.95,rectRadius:0.2,fill:{color:fill},line:{color:edge,width:1}});
+        txt(sl,c.h,{x:x+0.35,y:2.85,w:5.2,h:0.5,fontSize:18,bold:true,color:j?GREEN:BLUE});
+        txt(sl,c.t,{x:x+0.35,y:3.45,w:5.2,h:1.9,fontSize:20,fit:'shrink'})});
+      s.lines.forEach(l=>txt(sl,l,{x:0.7,y:5.85,w:11.6,h:0.55,fontSize:16,color:MUTED,fit:'shrink'}));
+    }else{
+      txt(sl,s.title,{x:0.7,y:1.2,w:11.9,h:2.4,fontSize:pitchTitleSize(s.title),bold:true,fit:'shrink'});
+      s.lines.forEach((l,j)=>{
+        if(i===1)sl.addShape('roundRect',{x:0.7,y:4.0+j*1.1,w:11.6,h:0.98,rectRadius:0.14,fill:{color:'F2F8F3'},line:{color:'CFE3D6',width:1}});
+        txt(sl,l,{x:i===1?0.95:0.7,y:(i===1?4.08:3.95)+j*1.1,w:11.1,h:0.82,fontSize:i===1?19:17,color:i===4?BLUE:MUTED,valign:'middle',fit:'shrink'})});
+      if(i===4)txt(sl,'감사합니다',{x:0.7,y:s.lines.length?5.0:4.1,w:8,h:0.8,fontSize:30,bold:true,color:GREEN});
+    }
+    txt(sl,`${name} · 30초 기획 피치`,{x:0.7,y:6.88,w:9,h:0.34,fontSize:11,color:MUTED});
+    txt(sl,`${i+1} / ${S.length}`,{x:11.35,y:6.88,w:1.3,h:0.34,fontSize:11,color:MUTED,align:'right'});
+    sl.addNotes(pSafe(`[${s.time}] ${s.say}`)+(i===0?`\n\n※ 이 대본은 플래너 1~7번 내용으로 자동으로 만든 초안입니다. 소리 내어 읽으면 전체 약 ${sec}초입니다. 내 말투로 고쳐 읽으세요.`:''));
+  });
+  return await P.write({outputType:'blob'});
+}
+function pitchSlidesHtml(S){
+  const sec=pitchSeconds(S.map(s=>s.say).join(' '));
+  const page=(s,i)=>{
+    let body='';
+    if(s.chips)body+=`<div class="chips">${(s.chips.length?s.chips:[pNeed('핵심 기능')]).map((c,j)=>`<div class="chip"><span>${j+1}</span>${escapeHtml(c)}</div>`).join('')}</div>${s.flow.map(l=>`<p class="muted">${escapeHtml(l)}</p>`).join('')}`;
+    if(s.cols)body+=`<div class="cols">${s.cols.map((c,j)=>`<div class="col c${j}"><b>${escapeHtml(c.h)}</b><p>${escapeHtml(c.t)}</p></div>`).join('')}</div>`;
+    body+=(s.lines||[]).map(l=>`<p class="muted">${escapeHtml(l)}</p>`).join('');
+    if(i===4)body+='<p class="thanks">감사합니다</p>';
+    return `<section class="slide"><div class="top"><span class="k">${escapeHtml(s.kicker)}</span><span class="t">${s.time}</span></div><h1 class="${i===0?'big':''}">${escapeHtml(s.title)}</h1>${body}<div class="foot">${escapeHtml(pitchName())} · 30초 기획 피치 <span>${i+1} / ${S.length}</span></div></section>`};
+  const script=`<section class="slide script"><div class="top"><span class="k">발표 대본 (약 ${sec}초)</span></div><ol>${S.map(s=>`<li><b>${s.time}</b> ${escapeHtml(s.say)}</li>`).join('')}</ol></section>`;
+  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>${escapeHtml(pitchName())} · 30초 기획 피치</title><style>@page{size:13.333in 7.5in;margin:0}*{box-sizing:border-box}body{margin:0;font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;color:#162033}.slide{width:13.333in;height:7.5in;page-break-after:always;padding:.5in .7in;background:#fffdfa;position:relative;overflow:hidden;border-left:.16in solid #2f7059}.slide:after{content:'';position:absolute;width:4.8in;height:4.8in;border-radius:50%;right:-1.6in;bottom:-1.6in;background:#d8ff52;opacity:.55}.top{display:flex;justify-content:space-between;align-items:center}.k{font-weight:800;font-size:16pt;color:#2f7059}.t{background:#172338;color:#fff;border-radius:999px;padding:6pt 16pt;font-weight:800;font-size:14pt}h1{font-size:30pt;line-height:1.3;margin:.45in 0 .3in;position:relative;z-index:1}h1.big{font-size:42pt;margin-top:1.2in}.muted{color:#5c6678;font-size:18pt;margin:.12in 0;position:relative;z-index:1}.chips{display:flex;gap:.2in;position:relative;z-index:1}.chip{flex:1;background:#f1f9d9;border:1px solid #c9df7e;border-radius:.18in;padding:.25in;font-size:17pt;font-weight:800;display:flex;gap:.15in;align-items:center}.chip span{background:#2f7059;color:#fff;border-radius:50%;width:.5in;height:.5in;display:grid;place-items:center;flex:none}.cols{display:grid;grid-template-columns:1fr 1fr;gap:.2in;position:relative;z-index:1}.col{border-radius:.2in;padding:.3in;min-height:2.6in;font-size:18pt}.col b{font-size:17pt}.c0{background:#eaf0fa;border:1px solid #a9bce0}.c0 b{color:#456caf}.c1{background:#e8f3ec;border:1px solid #9cc7ae}.c1 b{color:#2f7059}.thanks{font-size:28pt;font-weight:800;color:#2f7059;position:relative;z-index:1}.foot{position:absolute;left:.7in;right:.7in;bottom:.3in;font-size:11pt;color:#5c6678;display:flex;justify-content:space-between;z-index:1}.script ol{font-size:16pt;line-height:1.7;position:relative;z-index:1}.script b{color:#2f7059;margin-right:8pt}</style></head><body>${S.map(page).join('')}${script}</body></html>`;
+}
+async function makePitchPpt(){
+  if(pitchBusy)return;
+  if(!pitchReady()){switchTab('export');setExportStatus('먼저 1. Problem의 교육 목표와 문제를 쓰거나, 맨 위에서 웹앱 주소·HTML 파일을 분석해 주세요. 그러면 피치 PPT를 자동으로 만들 수 있어요.','bad');flashEls(['#pitchCard']);return}
+  pitchBusy=true;const btns=$$('#makePitchPpt,#makePitchPptTop');btns.forEach(b=>b.disabled=true);
+  let S=null;
+  try{
+    S=pitchSlides();const fileName=pitchFileName();
+    if(!pv('pitchText')){$('#pitchText').value=S.map(s=>s.say).join(' ');updateProgress()}
+    renderPitchPreview();
+    setExportStatus('30초 피치 PPT를 만들고 있어요…');
+    if(typeof window.PptxGenJS!=='function')await loadScript(PITCH_LIB[0],25000,PITCH_LIB[1]);
+    const blob=await buildPitchPptx(S);
+    download(fileName,blob,'application/vnd.openxmlformats-officedocument.presentationml.presentation');
+    setExportStatus(`✓ ${fileName} 파일을 저장했어요. 다운로드 폴더에서 열고, 슬라이드 아래 ‘노트’의 대본을 보며 30초 동안 발표해 보세요.`,'ok');
+  }catch(err){
+    console.error(err);
+    if(!S){setExportStatus('피치를 만들다 문제가 생겼어요. 새로고침한 뒤 다시 눌러 주세요.','bad');return}
+    setExportStatus('PPT 파일을 바로 만들지 못해 같은 슬라이드 5장과 대본을 인쇄 창으로 열었어요. ‘대상(프린터)’을 ‘PDF로 저장’으로 바꾸면 PDF로 저장돼요.','bad');
+    alert('PPT 파일을 바로 만들지 못했습니다(인터넷 연결을 확인해 주세요).\n대신 같은 슬라이드 5장과 대본을 인쇄 창으로 엽니다. ‘대상(프린터)’을 ‘PDF로 저장’으로 바꿔 저장하세요.');
+    await openPrintable(pitchSlidesHtml(S));
+  }finally{btns.forEach(b=>b.disabled=false);pitchBusy=false}
+}
+$('#makePitchPpt').addEventListener('click',makePitchPpt);
+$('#makePitchPptTop').addEventListener('click',makePitchPpt);
+$('#goPitchPpt').addEventListener('click',()=>{switchTab('export');renderPitchPreview();flashEls(['#pitchCard'])});
+
 restoreSaved();
 renderSuggestions(val('reverseSuggestions'));refresh();interventionScore();updateProgress();rubric();
+renderPitchPreview();
 termsReady=true;renderGlossary();annotateTerms(document.querySelector('header'));annotateTerms(document.querySelector('.wrap'));
 })();
 </script>
