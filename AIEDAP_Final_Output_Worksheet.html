@@ -104,6 +104,7 @@ if(VIEW){ // 강사가 시트에서 [받기]를 눌러 연 화면: 읽기만 하
   const lede=document.querySelector('.lede');lede.textContent='저장된 최종 산출물을 불러오는 중입니다…';$('#docx').disabled=true;msg('');
   fetch(SUBMIT_URL+'?id='+VIEW).then(r=>r.json()).then(o=>{
     if(!o.ok)throw new Error(o.error);
+    if(o.tables[0][0][0]==='생각 열기'){location.replace('AIEDAP_Opening_Thoughts.html#view='+VIEW);return}
     o.tables.forEach((t,ti)=>t.slice(1).forEach((r,ri)=>r.slice(1).forEach((x,ci)=>{const id=ti+'-'+ri+'-'+(ci+1);if(x&&cells[id])val[id]=x})));
     Object.keys(cells).forEach(show);owner=o.name;$('#docx').disabled=false;
     lede.textContent=o.name+' 선생님이 저장한 최종 산출물입니다. Word 문서를 자동으로 내려받습니다. 파일이 보이지 않으면 [Word로 내려받기]를 누르세요.';

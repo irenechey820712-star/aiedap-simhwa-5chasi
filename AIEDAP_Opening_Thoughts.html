@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>생각 열기 — AI 시대, 신문기사 읽고 쓰기 · AIEDAP 심화연수</title>
+<style>
+:root{--paper:#f2ecda;--card:#fbf8ef;--ink:#1e2b31;--dim:#54666c;--line:#cfc6ad;--blue:#1576a3;--pink:#b93a5e;--fix:#e9e1ca}
+@media (prefers-color-scheme:dark){:root{--paper:#141c20;--card:#1b262b;--ink:#eef1ea;--dim:#a9b6b8;--line:#3a4a50;--blue:#4fbbe8;--pink:#ef7d9c;--fix:#26343a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Noto Sans KR","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:76rem;margin:0 auto;padding:2.5rem 1.2rem 5rem}
+a{color:var(--blue)}
+h1{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.25;margin:.6rem 0}
+.lede{color:var(--dim);max-width:46rem;margin:0 0 1.2rem}
+
+.wrap{max-width:62rem}
+button{font:600 1rem/1.2 "Noto Sans KR","Malgun Gothic",sans-serif;padding:.65em 1.2em;border:2px solid var(--ink);border-radius:8px;background:var(--ink);color:var(--paper);cursor:pointer}
+button:disabled{opacity:.6}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+section{margin-top:2.8rem}h2{font-size:1.4rem;line-height:1.35;margin:0 0 .4rem}
+figure{margin:1.6rem 0 0}.k{margin:0;color:var(--pink);font-weight:700}
+figcaption{font-weight:700;font-size:1.15rem;margin:0 0 .6rem}
+img{display:block;width:100%;max-width:46rem;height:auto;background:#fff;border:1px solid var(--line)}
+.q{display:block;margin-top:1.3rem}.q b{display:block;font-size:1.05rem}.q span{display:block;color:var(--dim);margin:.1rem 0 .4rem}
+textarea,input{width:100%;font:inherit;padding:.6em .7em;border:1px solid var(--dim);border-radius:8px;background:var(--card);color:var(--ink)}
+textarea::placeholder{color:var(--dim)}textarea{resize:vertical;field-sizing:content;min-height:6rem}
+.who{display:flex;flex-wrap:wrap;gap:1rem;align-items:end;margin-top:1.6rem}.who label{font-weight:600;flex:0 1 14rem}
+#sent{color:var(--dim)}#sent.ok{color:var(--blue);font-weight:700}#sent.bad{color:var(--pink);font-weight:700}
+summary{cursor:pointer;font-weight:700;font-size:1.1rem;padding:.8rem 0}
+.src{color:var(--dim);font-size:.9rem}
+@media print{figure,details,.who button,.back,#sent,.lede,.src{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="./">← AIEDAP 심화연수 자료 모음</a>
+<h1>생각 열기 — AI 시대, 우리 교실은</h1>
+<p class="lede">기사를 읽기 전에 한 문장을 쓰고, 읽은 뒤 생각을 이어 적습니다. 정답은 없습니다. 기사를 누르면 크게 볼 수 있습니다.</p>
+<form id="f">
+<section><h2>1. 읽기 전에</h2><label class="q" for="q0"><b>읽기 전 한 문장</b><span>기사를 읽기 전에 씁니다. 내 수업에서 AI는 무엇인가요?</span><textarea id="q0" rows="3" maxlength="2500" placeholder="내 수업에서 AI는 …"></textarea></label></section>
+<section id="read"><h2>2. 신문기사 읽기</h2>
+<figure><p class="k">먼저 읽기 1 · 지금 우리 교실</p><figcaption>교사 63% 수업에 AI 활용</figcaption><a href="articles/6.jpg" target="_blank" rel="noopener" aria-label="교사 63% 수업에 AI 활용 크게 보기"><img src="articles/6.jpg" width="1136" height="1580" loading="lazy" alt="신문기사: 교사 63% 수업에 AI 활용"></a></figure><figure><p class="k">먼저 읽기 2 · 다른 선택</p><figcaption>美 뉴욕시, 유·초·중학교 교실서 AI 금지</figcaption><a href="articles/8.jpg" target="_blank" rel="noopener" aria-label="美 뉴욕시, 유·초·중학교 교실서 AI 금지 크게 보기"><img src="articles/8.jpg" width="1170" height="1041" loading="lazy" alt="신문기사: 美 뉴욕시, 유·초·중학교 교실서 AI 금지"></a></figure><figure><p class="k">먼저 읽기 3 · 무엇을 맡기지 말아야 하나</p><figcaption>“AI에 질문 잘하는 능력보다 ‘직접경험’ 통한 성장 더 중요”</figcaption><a href="articles/2.jpg" target="_blank" rel="noopener" aria-label="“AI에 질문 잘하는 능력보다 ‘직접경험’ 통한 성장 더 중요” 크게 보기"><img src="articles/2.jpg" width="1170" height="1692" loading="lazy" alt="신문기사: “AI에 질문 잘하는 능력보다 ‘직접경험’ 통한 성장 더 중요”"></a></figure>
+<details><summary>기사 6편 더 읽기</summary>
+<figure><figcaption>AI 세대, 읽고 생각하는 힘 약해</figcaption><a href="articles/5.jpg" target="_blank" rel="noopener" aria-label="AI 세대, 읽고 생각하는 힘 약해 크게 보기"><img src="articles/5.jpg" width="1120" height="1480" loading="lazy" alt="신문기사: AI 세대, 읽고 생각하는 힘 약해"></a></figure><figure><figcaption>오디세이 열풍과 학생 문해력</figcaption><a href="articles/9.jpg" target="_blank" rel="noopener" aria-label="오디세이 열풍과 학생 문해력 크게 보기"><img src="articles/9.jpg" width="744" height="1836" loading="lazy" alt="신문기사: 오디세이 열풍과 학생 문해력"></a></figure><figure><figcaption>서·논술형 평가 속도보다 여건이 먼저</figcaption><a href="articles/4.jpg" target="_blank" rel="noopener" aria-label="서·논술형 평가 속도보다 여건이 먼저 크게 보기"><img src="articles/4.jpg" width="1170" height="874" loading="lazy" alt="신문기사: 서·논술형 평가 속도보다 여건이 먼저"></a></figure><figure><figcaption>디지털 교육 시대 주목할 것은</figcaption><a href="articles/3.jpg" target="_blank" rel="noopener" aria-label="디지털 교육 시대 주목할 것은 크게 보기"><img src="articles/3.jpg" width="840" height="1898" loading="lazy" alt="신문기사: 디지털 교육 시대 주목할 것은"></a></figure><figure><figcaption>지원 늘었지만 교사 인력 부족 여전</figcaption><a href="articles/7.jpg" target="_blank" rel="noopener" aria-label="지원 늘었지만 교사 인력 부족 여전 크게 보기"><img src="articles/7.jpg" width="1067" height="1318" loading="lazy" alt="신문기사: 지원 늘었지만 교사 인력 부족 여전"></a></figure><figure><figcaption>日 교사 근무 만족도 OECD ‘꼴찌’</figcaption><a href="articles/1.jpg" target="_blank" rel="noopener" aria-label="日 교사 근무 만족도 OECD ‘꼴찌’ 크게 보기"><img src="articles/1.jpg" width="1170" height="1356" loading="lazy" alt="신문기사: 日 교사 근무 만족도 OECD ‘꼴찌’"></a></figure>
+</details>
+<p class="src">기사 출처: 한국교육신문. 기사의 저작권은 신문사에 있으며, 연수에서 함께 읽기 위해 실었습니다.</p></section>
+<section id="write"><h2>3. 읽고 나서</h2><label class="q" for="q1"><b>기사에서 남은 한 문장</b><span>읽은 기사에서 가장 마음에 남은 내용과 그 까닭은 무엇인가요?</span><textarea id="q1" rows="3" maxlength="2500" placeholder=""></textarea></label><label class="q" for="q2"><b>AI가 1년간 금지된다면</b><span>우리 학교가 내일부터 1년간 AI를 금지한다면, 내 수업에서 정말 아쉬운 것은 무엇인가요?</span><textarea id="q2" rows="3" maxlength="2500" placeholder=""></textarea></label><label class="q" for="q3"><b>AI에 맡기면 안 되는 단계</b><span>학생이 불편해도 직접 해야 하는 한 단계는 어디인가요? 왜 그런가요?</span><textarea id="q3" rows="3" maxlength="2500" placeholder=""></textarea></label></section>
+<section id="again"><h2>4. 5차시에 다시</h2><label class="q" for="q4"><b>5차시에 다시 쓴 한 문장</b><span>마지막 차시에 돌아와 씁니다. 지금은 내 수업에서 AI가 무엇이라고 생각하나요?</span><textarea id="q4" rows="3" maxlength="2500" placeholder=""></textarea></label></section>
+<div class="who"><label>이름<input id="name" maxlength="20" autocomplete="name"></label><label>학교<input id="school" maxlength="40" autocomplete="organization"></label><button id="send">저장하기</button></div>
+<p id="sent" role="status">저장하기를 누르면 이름, 학교, 쓴 내용이 강사에게 전달됩니다. 고친 뒤 다시 누르면 새 내용으로 바뀝니다.</p>
+</form>
+</div>
+<script>
+const URL_="https://script.google.com/macros/s/AKfycbyMz7yH6VeaR2_1bp_66CORN4VdPQOHlSzOBDelETJUbfXR5T4SWA4AiIvVZl8alhnq/exec",Q=["읽기 전 한 문장", "기사에서 남은 한 문장", "AI가 1년간 금지된다면", "AI에 맡기면 안 되는 단계", "5차시에 다시 쓴 한 문장"];
+const KEY='aiedap-think-v1',WK='aiedap-final-output-v1-me',$=s=>document.querySelector(s);
+const VIEW=(location.hash.match(/^#view=([0-9a-f-]{36})$/)||[])[1];
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const say=(t,c)=>{$('#sent').textContent=t;$('#sent').className=c||''};
+if(VIEW){ // 강사가 시트에서 연 화면: 읽기 전용
+  $('#read').remove();document.querySelectorAll('textarea,input').forEach(x=>{x.readOnly=true;x.placeholder=''});$('#send').type='button';$('#send').textContent='인쇄 · PDF 저장';$('#send').onclick=()=>print();
+  $('.lede').textContent='저장된 내용을 불러오는 중입니다…';say('');
+  fetch(URL_+'?id='+VIEW).then(r=>r.json()).then(o=>{if(!o.ok)throw 0;Q.forEach((_,i)=>$('#q'+i).value=o.tables[0][i+1][1]);$('#name').value=o.name.replace(/ · 생각 열기$/,'');$('#school').closest('label').remove();$('.lede').textContent='저장된 생각 열기입니다.'})
+  .catch(()=>$('.lede').textContent='저장된 내용을 불러오지 못했습니다. 새로고침해 주세요.');
+}else{
+  const d=get(KEY),w=get(WK);d.a=d.a||[];
+  if(!d.id)d.id=([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+  Q.forEach((_,i)=>{const x=$('#q'+i);x.value=d.a[i]||'';x.oninput=()=>{d.a[i]=x.value;put(KEY,d)}});
+  $('#name').value=d.name||w.name||'';$('#school').value=d.school||w.school||'';
+  $('#f').onsubmit=async e=>{e.preventDefault();
+    d.name=$('#name').value.trim();d.school=$('#school').value.trim();
+    if(!d.name){say('이름을 적어 주세요.','bad');$('#name').focus();return}
+    put(KEY,d);if(!w.name)put(WK,{...w,name:d.name,school:d.school});
+    const none={title:'',rows:Array.from({length:6},()=>[''])};
+    const tables=[{title:'생각 열기',rows:[['생각 열기','내 생각']].concat(Q.map((q,i)=>[q,d.a[i]||'']))},none,none,none];
+    $('#send').disabled=true;say('저장하는 중입니다…');const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),40000);
+    try{const o=await(await fetch(URL_,{method:'POST',body:JSON.stringify({id:d.id,name:d.name+' · 생각 열기',school:d.school,tables}),signal:ac.signal})).json();if(!o.ok)throw 0;
+      say('저장했습니다. 강사 화면에 바로 나타납니다. ('+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})+')','ok')}
+    catch(x){say('저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요. 쓴 내용은 이 브라우저에 남아 있습니다.','bad')}
+    finally{clearTimeout(tm);$('#send').disabled=false}
+  };
+}
+</script>
+</body>
+</html>
