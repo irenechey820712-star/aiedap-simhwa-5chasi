@@ -81,6 +81,7 @@ p.sub{font-size:clamp(1.2rem,2.3vw,1.65rem);color:var(--dim);line-height:1.5;mar
 #dots span{width:.55rem;height:.55rem;border-radius:50%;background:var(--line);flex:none;cursor:pointer}
 #dots span.on{background:var(--sec,var(--c1));width:1.6rem;border-radius:99px}
 #count{font:700 .8rem/1 "IBM Plex Mono",monospace;color:var(--dim);white-space:nowrap}
+#fs{font:700 .78rem/1 "Noto Sans KR",sans-serif;background:var(--c1);color:#fff;border:0;border-radius:8px;padding:.55em 1em;cursor:pointer;margin-left:.7rem;white-space:nowrap}
 #pdf{font:700 .78rem/1 "IBM Plex Mono",monospace;background:var(--ink);color:var(--paper);border:0;
   border-radius:8px;padding:.55em 1em;cursor:pointer;margin-left:.7rem;white-space:nowrap}
 #pdf:hover{opacity:.85}
@@ -92,7 +93,21 @@ p.sub{font-size:clamp(1.2rem,2.3vw,1.65rem);color:var(--dim);line-height:1.5;mar
 .zone{position:fixed;top:0;bottom:56px;width:14%;z-index:10;cursor:pointer}
 .zone.l{left:0}.zone.r{right:0}
 
+  /* 전체 화면 발표 (F) */
+  #fsx{position:fixed;right:14px;bottom:14px;z-index:70;display:none;opacity:0;transition:opacity .25s;border:0;border-radius:8px;
+    padding:10px 14px;background:rgba(20,28,32,.82);color:#fff;font:700 13px/1 "Noto Sans KR",sans-serif;cursor:pointer}
+  body.full #fsx{display:block}
+  body.full.mv #fsx,#fsx:focus-visible{opacity:1}
+  body.full:not(.mv){cursor:none}
+  @media screen{
+    body.full #deck{top:0;bottom:0}
+    body.full .slide{padding:0;align-items:center;justify-content:safe center}
+    body.full .slide .inner{zoom:var(--fz,1);width:var(--fw,94vw);max-width:none;max-height:none;overflow:visible;padding:0;margin:0}
+    body.full #bar{display:none!important}
+  }
+  body.full .zone{bottom:0}
 @media print{
+  #fsx{display:none!important}
   @page{ size:297mm 210mm; margin:8mm; }
   html,body{overflow:visible;height:auto;background:#fff}
   #bar,.zone,#pdftip{display:none!important}
@@ -111,6 +126,7 @@ p.sub{font-size:clamp(1.2rem,2.3vw,1.65rem);color:var(--dim);line-height:1.5;mar
 <div id="bar">
   <div id="dots"></div>
   <div id="count">1 / 1</div>
+  <button id="fs" type="button" title="전체 화면으로 발표 (F)">전체 화면</button>
   <button id="pdf" type="button">PDF 저장</button>
 </div>
 <div id="pdftip">인쇄 대화상자에서 배경 그래픽을 켜주세요 · 방향: 가로</div>
@@ -268,6 +284,7 @@ function go(i){
   dots.forEach((d,j)=>d.classList.toggle('on', j===cur));
   countEl.textContent = (cur+1)+' / '+slides.length;
   location.hash = String(cur+1);
+  if(document.body.classList.contains('full')) fsRefresh();
 }
 function next(){ go(cur+1); }
 function prev(){ go(cur-1); }
@@ -298,6 +315,44 @@ function savePdf(){
   setTimeout(()=>pdftip.classList.remove('show'), 3000);
 }
 pdfBtn.addEventListener('click', savePdf);
+
+/* ---------- 전체 화면 발표: 버튼 또는 F, 끝내기는 Esc 또는 F ---------- */
+const fsBtn=document.getElementById("fs"), fsX=document.createElement("button");
+fsX.id="fsx"; fsX.type="button"; fsX.textContent="전체 화면 끝내기 (Esc)"; document.body.appendChild(fsX);
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+let mvT=0;
+function fsWake(){ if(!document.body.classList.contains("full")) return;
+  document.body.classList.add("mv"); clearTimeout(mvT); mvT=setTimeout(()=>document.body.classList.remove("mv"),2200); }
+function setFull(on){ document.body.classList.toggle("full",on); if(on) fsWake(); else document.body.classList.remove("mv"); fsRefresh(); }
+function toggleFull(){
+  if(document.body.classList.contains("full")){
+    if(fsEl()) (document.exitFullscreen||document.webkitExitFullscreen).call(document); else setFull(false);
+    return;
+  }
+  setFull(true); /* 전체 화면을 지원하지 않는 휴대폰에서도 창 안에서는 가득 채운다 */
+  const r=document.documentElement, q=r.requestFullscreen||r.webkitRequestFullscreen;
+  if(q){ const p=q.call(r); if(p&&p.catch) p.catch(()=>{}); }
+}
+for(const ev of ["fullscreenchange","webkitfullscreenchange"]) document.addEventListener(ev,()=>setFull(!!fsEl()));
+for(const b of [fsBtn,fsX]) b.addEventListener("click",e=>{ e.stopPropagation(); b.blur(); toggleFull(); });
+addEventListener("mousemove",fsWake,{passive:true});
+addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey) return;
+  const lbx=document.getElementById("lightbox"); if(lbx&&lbx.classList.contains("on")) return;
+  if(e.key.toLowerCase()==="f"||e.code==="KeyF"){ e.preventDefault(); e.stopImmediatePropagation(); if(!e.repeat) toggleFull(); }
+  else if(e.key==="Escape"&&document.body.classList.contains("full")&&!fsEl()){ e.preventDefault(); e.stopImmediatePropagation(); setFull(false); }
+},true);
+function fsRefresh(){
+  const el=slides[cur], box=el&&el.querySelector(".inner"); if(!box) return;
+  if(!document.body.classList.contains("full")){ slides.forEach(s=>{ const b=s.querySelector(".inner"); if(b){ b.style.removeProperty("--fz"); b.style.removeProperty("--fw"); } }); return; }
+  const W=innerWidth*.94, H=innerHeight*.93, set=z=>{ box.style.setProperty("--fz",z.toFixed(3)); box.style.setProperty("--fw",(W/z).toFixed(1)+"px"); };
+  let a=.4, b=1.5; el.scrollTop=0;
+  for(let i=0;i<9;i++){ const m=(a+b)/2; set(m); box.getBoundingClientRect().height<=H ? a=m : b=m; }
+  set(a);
+}
+document.getElementById("deck").addEventListener("load",()=>{ if(document.body.classList.contains("full")) fsRefresh(); },true);
+addEventListener("resize",()=>{ if(document.body.classList.contains("full")) fsRefresh(); });
+if(document.fonts) document.fonts.ready.then(()=>{ if(document.body.classList.contains("full")) fsRefresh(); });
 
 const initial = parseInt(location.hash.replace('#',''),10);
 go(isNaN(initial) ? 0 : initial-1);

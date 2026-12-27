@@ -174,7 +174,20 @@
   #lightbox .x{position:absolute;top:16px;right:20px;color:#fff;font:700 15px/1 "IBM Plex Mono",monospace;
     border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:9px 13px;cursor:pointer}
 
+  /* 전체 화면 발표 (F) */
+  #fsx{position:fixed;right:14px;bottom:14px;z-index:70;display:none;opacity:0;transition:opacity .25s;border:0;border-radius:8px;
+    padding:10px 14px;background:rgba(20,28,32,.82);color:#fff;font:700 13px/1 "Noto Sans KR",sans-serif;cursor:pointer}
+  body.full #fsx{display:block}
+  body.full.mv #fsx,#fsx:focus-visible{opacity:1}
+  body.full:not(.mv){cursor:none}
+  @media screen{
+    body.full #hud{display:none}
+    body.full .frame.active .shotgrid{width:1090px;max-width:100%;margin-left:auto;margin-right:auto}
+    body.full:not(.mapmode) .frame.active{width:var(--fw,1280px);height:var(--fh,880px)}
+    body.full:not(.mapmode) .frame.active .card{border:0;border-radius:0;box-shadow:none}
+  }
   @media print{
+    #fsx{display:none!important}
     @page{ size:A4 landscape; margin:6mm; }
     html,body{overflow:visible;height:auto;background:#fff}
     #hud,#toast,#grid,#sun,#pathline,#lightbox{display:none!important}
@@ -204,11 +217,12 @@
   </div>
 </div>
 <div id="hud">
+  <button id="fs" class="hbtn" type="button" title="전체 화면으로 발표 (F)">전체 화면</button>
   <button id="mapbtn" class="hbtn" type="button" title="전체 지도 (M)">MAP</button>
   <button id="pdfbtn" class="hbtn" type="button" title="PDF로 저장 (P)">PDF</button>
   <div id="dots"></div>
   <div id="now"><b>0</b><span>—</span></div>
-  <div id="keys">← → 이동 · M 지도 · 1–5·C 차시 · Ctrl+↑↓ 확대 · P 인쇄</div>
+  <div id="keys">← → 이동 · F 전체 화면 · M 지도 · 1–5·C 차시 · Ctrl+↑↓ 확대 · P 인쇄</div>
 </div>
 <div id="zbadge"></div>
 <div id="toast">인쇄 대화상자에서 <b>대상 → PDF로 저장</b> · 각 슬라이드가 한 페이지에 맞춰집니다 (배경 그래픽 켜기 권장)</div>
@@ -794,18 +808,18 @@ const dotEls=[...dotsEl.children];
 let uz=1, upx=0, upy=0, _cam=null;
 function applyCam(x,y,footW,footH,rot,fill){
   _cam={x,y,footW,footH,rot,fill};
-  const vw=innerWidth, vh=innerHeight-50;
+  const hud=document.body.classList.contains("full")?0:50, vw=innerWidth, vh=innerHeight-hud;
   const cam=fill*Math.min(vw/footW, vh/footH)*uz;
   document.body.classList.toggle("zoomed", uz!==1||upx!==0||upy!==0);
   if(zBadge) zBadge.textContent = uz===1 ? "" : Math.round(uz*100)+"%";
-  universe.style.transform="translate("+(vw/2+upx)+"px,"+((vh/2)+25+upy)+"px) scale("+cam+") rotate("+(-rot)+"deg) translate("+(-x)+"px,"+(-y)+"px)";
+  universe.style.transform="translate("+(vw/2+upx)+"px,"+((vh+hud)/2+upy)+"px) scale("+cam+") rotate("+(-rot)+"deg) translate("+(-x)+"px,"+(-y)+"px)";
 }
 function recam(){ if(_cam) applyCam(_cam.x,_cam.y,_cam.footW,_cam.footH,_cam.rot,_cam.fill); }
 function resetZoom(){ uz=1; upx=0; upy=0; recam(); }
 function zoomStep(factor, cx, cy){
   const nz=Math.min(8, Math.max(0.35, uz*factor));
-  const vw=innerWidth, vh=innerHeight-50;
-  const ax=(cx==null?0:cx-vw/2), ay=(cy==null?0:cy-vh/2-25);
+  const hud=document.body.classList.contains("full")?0:50, vw=innerWidth, vh=innerHeight-hud;
+  const ax=(cx==null?0:cx-vw/2), ay=(cy==null?0:cy-(vh+hud)/2);
   const r=nz/uz;
   upx = ax - (ax - upx)*r;
   upy = ay - (ay - upy)*r;
@@ -827,7 +841,12 @@ function go(i){
   uz=1; upx=0; upy=0;
   setTransforms(false);
   const f=PATH[cur];
-  applyCam(f.x,f.y,BASE_W*f.scale,BASE_H*f.scale,f.rot, f.kind==="cover"?0.9:f.kind==="over"?0.8:0.86);
+  if(document.body.classList.contains("full")){
+    /* 카드의 가로세로 비율을 화면에 맞춰 여백 없이 채운다 */
+    const a=innerWidth/innerHeight, fw=Math.max(1280,880*a), fh=Math.min(980,Math.max(880,1280/a));
+    universe.style.setProperty("--fw",fw+"px"); universe.style.setProperty("--fh",fh+"px");
+    applyCam(f.x,f.y,fw*f.scale,fh*f.scale,f.rot,1);
+  } else applyCam(f.x,f.y,BASE_W*f.scale,BASE_H*f.scale,f.rot, f.kind==="cover"?0.9:f.kind==="over"?0.8:0.86);
   frameEls.forEach((el,k)=>el.classList.toggle("active",k===cur));
   dotEls.forEach((d,k)=>d.classList.toggle("on",k===cur));
   const s=SEC[f.sec];
@@ -956,6 +975,34 @@ document.getElementById("viewport").addEventListener("click",e=>{
   if(z<0.28) prev(); else if(z>0.72) next();
 });
 addEventListener("resize",()=>{ mapMode?showMap():go(cur); });
+
+/* ---------- 전체 화면 발표: 버튼 또는 F, 끝내기는 Esc 또는 F ---------- */
+const fsBtn=document.getElementById("fs"), fsX=document.createElement("button");
+fsX.id="fsx"; fsX.type="button"; fsX.textContent="전체 화면 끝내기 (Esc)"; document.body.appendChild(fsX);
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+let mvT=0;
+function fsWake(){ if(!document.body.classList.contains("full")) return;
+  document.body.classList.add("mv"); clearTimeout(mvT); mvT=setTimeout(()=>document.body.classList.remove("mv"),2200); }
+function setFull(on){ document.body.classList.toggle("full",on); if(on) fsWake(); else document.body.classList.remove("mv"); fsRefresh(); }
+function toggleFull(){
+  if(document.body.classList.contains("full")){
+    if(fsEl()) (document.exitFullscreen||document.webkitExitFullscreen).call(document); else setFull(false);
+    return;
+  }
+  setFull(true); /* 전체 화면을 지원하지 않는 휴대폰에서도 창 안에서는 가득 채운다 */
+  const r=document.documentElement, q=r.requestFullscreen||r.webkitRequestFullscreen;
+  if(q){ const p=q.call(r); if(p&&p.catch) p.catch(()=>{}); }
+}
+for(const ev of ["fullscreenchange","webkitfullscreenchange"]) document.addEventListener(ev,()=>setFull(!!fsEl()));
+for(const b of [fsBtn,fsX]) b.addEventListener("click",e=>{ e.stopPropagation(); b.blur(); toggleFull(); });
+addEventListener("mousemove",fsWake,{passive:true});
+addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey) return;
+  const lbx=document.getElementById("lightbox"); if(lbx&&lbx.classList.contains("on")) return;
+  if(e.key.toLowerCase()==="f"||e.code==="KeyF"){ e.preventDefault(); e.stopImmediatePropagation(); if(!e.repeat) toggleFull(); }
+  else if(e.key==="Escape"&&document.body.classList.contains("full")&&!fsEl()){ e.preventDefault(); e.stopImmediatePropagation(); setFull(false); }
+},true);
+function fsRefresh(){ mapMode?showMap():go(cur); }
 
 const h0=parseInt(location.hash.replace("#",""),10);
 go(Number.isFinite(h0)&&h0>=1?h0-1:0);
