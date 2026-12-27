@@ -15,6 +15,7 @@ AIEDAP 전문성 강화연수(영어교과 심화) 5차시용 자료. 교재 제
 | `index.html` | 랜딩 페이지 (아래 자료 링크) |
 | `AIEDAP_전문성강화_영어교과_심화연수_5차시.html` | **프레지 스타일 줌 프레젠테이션** (David Hockney mood) — 73프레임, 스크린샷·시연 영상 내장, `M` 전체 지도, PDF 저장(A4 가로·슬라이드당 1페이지) |
 | `AIEDAP_심화연수_5차시_슬라이드덱.html` | **평면 슬라이드덱** (인쇄·배포용) — 동일 내용의 순차 슬라이드 |
+| `Irene_English_Literature_Reading_Lecture.html` | **[KERIS 지식샘터 공모전 수상작] 아이린쌤과 함께 하는 영미문학읽기 강의 소개** — 14장 인터랙티브 슬라이드, 앱 2종 내장 |
 | `Literary_Style_Emotion_Spectrum_Lab_v2_6_Translation_Lab.html` | **Literary Style & Emotion Spectrum Lab v2.6** — 감정·문체·가독성·서사 분석 + 작가 벤치마크 + 4전략 번역 + 탐구 보고서. API·키 불필요 |
 | `Prompting_Thinking_Lab_Research.html` | **Prompting Thinking Lab Research+** — 질문 자동생성 · CoT/ToT/L2M/Decomposed 비교 · PL·TGV·WT 자동 코딩 · Gemini Graph Runner |
 | `AIEDAP_English_WebApp_Innovation_Planner.html` | **WebApp Innovation Planner** — 나만의 AI 융합 영어 WebApp 7단계 기획 위저드. API·키 불필요 |
