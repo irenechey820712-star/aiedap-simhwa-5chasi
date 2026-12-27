@@ -58,6 +58,7 @@
     width:1.9rem;height:1.9rem;border-radius:50%;background:var(--gc,var(--c1));color:#fff;
     display:flex;align-items:center;justify-content:center;font:700 .85rem/1 "IBM Plex Mono",monospace;
     box-shadow:0 0 0 3px var(--paper)}
+  .step.design::before{counter-increment:none;content:"표"}
   .step .meta{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
   .step .tag{font:700 .68rem/1 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--gc,var(--c1))}
   .step .time{font:600 .68rem/1 "IBM Plex Mono",monospace;color:var(--dim);
@@ -116,7 +117,7 @@
     <h2>추천 실습 순서</h2>
     <div class="progress-wrap">
       <div class="progress-bar"><span class="progress-fill" id="stepFill"></span></div>
-      <span class="progress-label" id="stepLabel">0/8 완료</span>
+      <span class="progress-label" id="stepLabel">0/11 완료</span>
       <button type="button" class="reset-btn" id="stepReset">체크 초기화</button>
     </div>
     <ol class="steps" id="stepsList">
@@ -141,6 +142,13 @@
         <p class="out"><b>산출물</b> — 감정 곡선 스크린샷 + QUICK PROFILE 수치 메모</p>
         <label class="done-check"><input type="checkbox" class="stepChk">완료로 표시</label>
       </li>
+      <li class="step design" style="--gc:var(--c5)">
+        <div class="meta"><p class="tag">2차시 설계 활동</p><span class="time">약 20분</span></div>
+        <p class="stitle"><a href="AIEDAP_Final_Output_Worksheet.html#t1">표 1 쓰기 — 기존 수업 모형 분석</a></p>
+        <p class="sd">내가 잘 아는 수업 모형 하나를 골라 단계마다 목적·기능, 기존 활동, 한계를 적는다.</p>
+        <p class="out"><b>최종 산출물</b> — 표 1 기존 수업 모형의 단계별 분석</p>
+        <label class="done-check"><input type="checkbox" class="stepChk">완료로 표시</label>
+      </li>
       <li class="step" style="--gc:var(--c2)">
         <div class="meta"><p class="tag">3차시 실습</p><span class="time">약 25분</span></div>
         <p class="stitle"><a href="https://irenechey820712-star.github.io/english-teacher-harness-lab/" target="_blank" rel="noopener">English Teacher Harness Engineering + Distractor Lab</a> <span class="sep">· 새 창에서</span></p>
@@ -155,11 +163,25 @@
         <p class="out"><b>산출물</b> — 전략 2개 이상 비교 결과 캡처 + 어느 쪽이 나은지 한 줄 판단</p>
         <label class="done-check"><input type="checkbox" class="stepChk">완료로 표시</label>
       </li>
+      <li class="step design" style="--gc:var(--c5)">
+        <div class="meta"><p class="tag">3차시 설계 활동</p><span class="time">약 30분</span></div>
+        <p class="stitle"><a href="AIEDAP_Final_Output_Worksheet.html#t2">표 2 쓰기 — AI 융합 재설계 방향</a></p>
+        <p class="sd">표 1의 한계 가운데 AI가 필요한 곳을 고르고, AI의 역할과 바뀐 활동을 정한다.</p>
+        <p class="out"><b>최종 산출물</b> — 표 2 AI 융합 재설계 방향</p>
+        <label class="done-check"><input type="checkbox" class="stepChk">완료로 표시</label>
+      </li>
       <li class="step" style="--gc:var(--c4)">
         <div class="meta"><p class="tag">4차시 실습</p><span class="time">약 30분</span></div>
         <p class="stitle"><a href="GLOBAL_ENGLISH_THINKING_LAB_8_LIVE_WRITING_COACH.html">Global English Thinking Lab · Live Writing Coach</a></p>
         <p class="sd">세계 이슈 소재로 8단계 글쓰기 코칭 시나리오를 직접 밟아보며 전·중·후 구조를 체감한다.</p>
         <p class="out"><b>산출물</b> — Draft 1 → Revision까지 진행한 결과물 1건</p>
+        <label class="done-check"><input type="checkbox" class="stepChk">완료로 표시</label>
+      </li>
+      <li class="step design" style="--gc:var(--c5)">
+        <div class="meta"><p class="tag">4차시 설계 활동</p><span class="time">약 50분</span></div>
+        <p class="stitle"><a href="AIEDAP_Final_Output_Worksheet.html#t3">표 3 · 표 4 쓰기 — 프로토타입과 실행 시나리오</a></p>
+        <p class="sd">먼저 단계별 산출물·교육적 효과·교사 역할·유의점을 채우고(20분), 핵심 차시 하나를 골라 실행 시나리오로 옮긴다(30분).</p>
+        <p class="out"><b>최종 산출물</b> — 표 3 프로토타입 + 표 4 수업 실행 시나리오</p>
         <label class="done-check"><input type="checkbox" class="stepChk">완료로 표시</label>
       </li>
       <li class="step" style="--gc:var(--c4)">
@@ -183,7 +205,7 @@
   <section class="final" id="final-output" aria-labelledby="final-h">
     <p class="fk">최종 산출물</p>
     <h2 id="final-h">나만의 교과 AI 융합 수업 모형</h2>
-    <p class="fl">다섯 차시가 끝나면 표 네 개로 된 이 문서 한 부가 남는다. 위 실습에서 도구를 겪어 보고, 각 차시의 설계 활동에서 표를 하나씩 채운다.</p>
+    <p class="fl">다섯 차시가 끝나면 표 네 개로 된 이 문서 한 부가 남는다. 위 순서에서 ‘표’로 표시된 설계 활동마다 하나씩 채운다.</p>
     <ol class="flist">
       <li><a href="AIEDAP_Final_Output_Worksheet.html#t1"><span class="fn">표 1</span><span class="ft">기존 수업 모형의 단계별 분석</span><span class="fc">목적·기능 / 기존 활동 / 한계</span><span class="fw"><b>2차시</b> · 내 모형 3축 분해</span></a></li>
       <li><a href="AIEDAP_Final_Output_Worksheet.html#t2"><span class="fn">표 2</span><span class="ft">AI 융합 재설계 방향</span><span class="fc">AI 개입 지점·필요성 / AI의 역할 / 재설계 활동</span><span class="fw"><b>3차시</b> · AI 개입 지점 표</span></a></li>
@@ -198,7 +220,7 @@
     <div class="cards">
       <a class="card" href="AIEDAP_전문성강화_영어교과_심화연수_5차시.html">
         <p class="t">프레지 스타일 줌 프레젠테이션 (David Hockney mood)</p>
-        <p class="d">캔버스 위 8개 섬(개요·1~5차시·학교급 사례·마무리)을 줌인·줌아웃으로 훑는 방식. 73프레임 · 웹앱 스크린샷·시연 영상 내장 · M 키로 전체 지도 · PDF 저장(A4 가로, 슬라이드당 1페이지).</p>
+        <p class="d">캔버스 위 8개 섬(개요·1~5차시·학교급 사례·마무리)을 줌인·줌아웃으로 훑는 방식. 75프레임 · 웹앱 스크린샷·시연 영상 내장 · M 키로 전체 지도 · PDF 저장(A4 가로, 슬라이드당 1페이지).</p>
         <span class="go">열기 →</span>
       </a>
       <a class="card" href="AIEDAP_심화연수_5차시_슬라이드덱.html">
@@ -381,7 +403,8 @@
 <script>
 (function(){
   var KEY='aiedap-steps-done-v1';
-  var boxes=[].slice.call(document.querySelectorAll('.stepChk'));
+  // 설계 활동 체크는 뒤 번호로 두어, 이미 저장된 실습 1~8 체크가 밀리지 않게 한다
+  var boxes=[].slice.call(document.querySelectorAll('.step:not(.design) .stepChk')).concat([].slice.call(document.querySelectorAll('.step.design .stepChk')));
   var fill=document.getElementById('stepFill');
   var label=document.getElementById('stepLabel');
   var resetBtn=document.getElementById('stepReset');
